@@ -1,0 +1,100 @@
+
+### DEMO ###
+
+1) Fill SL (4 seats) with 4 passengers:
+  PNR 1000001  Prem           CONFIRMED, seat 1
+  PNR 1000002  Sonu           CONFIRMED, seat 2
+  PNR 1000003  Anita          CONFIRMED, seat 3
+  PNR 1000004  Ravi           CONFIRMED, seat 4
+
+2) Two more SL passengers -> waiting list:
+  PNR 1000005  Meena          WAITING LIST
+  PNR 1000006  Karan          WAITING LIST
+
+3) 3A booking:
+  PNR 1000007  Neha           CONFIRMED, seat 1
+  PNR 1000008  Arjun          CONFIRMED, seat 2
+
+4) Error handling tests:
+  [ERROR] Invalid class '1A' (choose SL, 3A or 2A)
+  [ERROR] Invalid age: 150 (allowed 1-120)
+  [ERROR] Over-booking: only 1 place(s) left in SL, requested 3
+
+==================================================================
+  RESERVATION CHART - Train 12956 Jaipur Express
+==================================================================
+  Class SL  (Seats: 4/4 booked, Waiting: 2/3)
+  --------------------------------------------------------------
+  Seat    PNR       Name                Age   Sex  Status
+  --------------------------------------------------------------
+  1       1000001   Prem                20    M    CNF
+  2       1000002   Sonu                21    M    CNF
+  3       1000003   Anita               34    F    CNF
+  4       1000004   Ravi                45    M    CNF
+  -       1000005   Meena               29    F    WL/1
+  -       1000006   Karan               52    M    WL/2
+
+  Class 3A  (Seats: 2/3 booked, Waiting: 0/3)
+  --------------------------------------------------------------
+  Seat    PNR       Name                Age   Sex  Status
+  --------------------------------------------------------------
+  1       1000007   Neha                26    F    CNF
+  2       1000008   Arjun               31    M    CNF
+  3       -- vacant --
+
+  Class 2A  (Seats: 0/2 booked, Waiting: 0/3)
+  --------------------------------------------------------------
+  Seat    PNR       Name                Age   Sex  Status
+  --------------------------------------------------------------
+  1       -- vacant --
+  2       -- vacant --
+
+5) Cancel confirmed ticket PNR 1000001 (SL) -> first waiting passenger promoted:
+Ticket 1000001 cancelled.
+Waiting passenger Meena (PNR 1000005) promoted to CONFIRMED, seat 1.
+
+==================================================================
+  RESERVATION CHART - Train 12956 Jaipur Express
+==================================================================
+  Class SL  (Seats: 4/4 booked, Waiting: 1/3)
+  --------------------------------------------------------------
+  Seat    PNR       Name                Age   Sex  Status
+  --------------------------------------------------------------
+  1       1000005   Meena               29    F    CNF
+  2       1000002   Sonu                21    M    CNF
+  3       1000003   Anita               34    F    CNF
+  4       1000004   Ravi                45    M    CNF
+  -       1000006   Karan               52    M    WL/1
+
+  Class 3A  (Seats: 2/3 booked, Waiting: 0/3)
+  --------------------------------------------------------------
+  Seat    PNR       Name                Age   Sex  Status
+  --------------------------------------------------------------
+  1       1000007   Neha                26    F    CNF
+  2       1000008   Arjun               31    M    CNF
+  3       -- vacant --
+
+  Class 2A  (Seats: 0/2 booked, Waiting: 0/3)
+  --------------------------------------------------------------
+  Seat    PNR       Name                Age   Sex  Status
+  --------------------------------------------------------------
+  1       -- vacant --
+  2       -- vacant --
+
+
+--- Transaction Log (transactions.log) ---
+[2026-12-07 09:24:36] BOOK   PNR 1000001 | SL | Prem, 20 | CNF seat 1
+[2026-12-07 09:24:36] BOOK   PNR 1000002 | SL | Sonu, 21 | CNF seat 2
+[2026-12-07 09:24:36] BOOK   PNR 1000003 | SL | Anita, 34 | CNF seat 3
+[2026-12-07 09:24:36] BOOK   PNR 1000004 | SL | Ravi, 45 | CNF seat 4
+[2026-12-07 09:24:36] BOOK   PNR 1000005 | SL | Meena, 29 | WAITING LIST
+[2026-12-07 09:24:36] BOOK   PNR 1000006 | SL | Karan, 52 | WAITING LIST
+[2026-12-07 09:24:36] BOOK   PNR 1000007 | 3A | Neha, 26 | CNF seat 1
+[2026-12-07 09:24:36] BOOK   PNR 1000008 | 3A | Arjun, 31 | CNF seat 2
+[2026-12-07 09:24:36] ERROR  Invalid class '1A' (choose SL, 3A or 2A)
+[2026-12-07 09:24:36] ERROR  Invalid age: 150 (allowed 1-120)
+[2026-12-07 09:24:36] ERROR  Over-booking: only 1 place(s) left in SL, requested 3
+[2026-12-07 09:24:36] CHART  printed for train 12956
+[2026-12-07 09:24:36] CANCEL PNR 1000001 | SL | Prem
+[2026-12-07 09:24:36] PROMOTE PNR 1000005 | SL | Meena -> CNF seat 1
+[2026-12-07 09:24:36] CHART  printed for train 12956

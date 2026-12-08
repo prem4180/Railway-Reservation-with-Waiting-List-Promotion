@@ -1,0 +1,13 @@
+# Build output
+railway
+*.o
+*.exe
+# Runtime log (generated when program runs)
+transactions.log
+# Editor files
+.vscode/
+.idea/
+*.exe
+transactions.log
+*.exe
+*.log

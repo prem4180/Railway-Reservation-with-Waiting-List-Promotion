@@ -1,0 +1,15 @@
+[2026-12-07 09:24:36] BOOK   PNR 1000001 | SL | Prem, 20 | CNF seat 1
+[2026-12-07 09:24:36] BOOK   PNR 1000002 | SL | Sonu, 21 | CNF seat 2
+[2026-12-07 09:24:36] BOOK   PNR 1000003 | SL | Anita, 34 | CNF seat 3
+[2026-12-07 09:24:36] BOOK   PNR 1000004 | SL | Ravi, 45 | CNF seat 4
+[2026-12-07 09:24:36] BOOK   PNR 1000005 | SL | Meena, 29 | WAITING LIST
+[2026-12-07 09:24:36] BOOK   PNR 1000006 | SL | Karan, 52 | WAITING LIST
+[2026-12-07 09:24:36] BOOK   PNR 1000007 | 3A | Neha, 26 | CNF seat 1
+[2026-12-07 09:24:36] BOOK   PNR 1000008 | 3A | Arjun, 31 | CNF seat 2
+[2026-12-07 09:24:36] ERROR  Invalid class '1A' (choose SL, 3A or 2A)
+[2026-12-07 09:24:36] ERROR  Invalid age: 150 (allowed 1-120)
+[2026-12-07 09:24:36] ERROR  Over-booking: only 1 place(s) left in SL, requested 3
+[2026-12-07 09:24:36] CHART  printed for train 12956
+[2026-12-07 09:24:36] CANCEL PNR 1000001 | SL | Prem
+[2026-12-07 09:24:36] PROMOTE PNR 1000005 | SL | Meena -> CNF seat 1
+[2026-12-07 09:24:36] CHART  printed for train 12956
